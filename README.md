@@ -4,11 +4,30 @@ TDK Güncel Türkçe Sözlük'teki 63.838 tek kelime, hem harf sayısına hem ba
 
 | Yol | İçerik |
 | --- | --- |
+| `tum-kelimeler.txt` | 63.838 kelimenin tamamı tek dosyada |
 | `harf-sayisina-gore/` | Her uzunluk ayrı dosyada, örneğin `5-harfli-kelimeler.txt` |
 | `bas-harfe-gore/` | Her baş harf ayrı dosyada, örneğin `ç.txt` |
 | `cok-kelimeli-ve-diger.txt` | 33.645 deyim, atasözü, birleşik söz ve `e-posta` gibi işaretli yazım |
+| `ek-yazimlar.txt` | Listedeki bir kelimenin büyük ya da küçük harfle ayrı madde olan 314 yazımı (`ay` varken `Ay` gibi) |
+| `tdk-kelimeler.py` | Listeleri TDK'dan yeniden oluşturan betik |
 
-İki klasör aynı kelimeleri içerir. Her satırda bir kelime vardır, dosyalar UTF-8'dir ve Türk alfabesine göre sıralıdır. Yazımlar TDK'daki gibidir, özel adlar büyük harfle başlar. â, î ve û ile başlayan kelimeler a, i ve u dosyalarındadır. Kelime anlamları yoktur.
+`tum-kelimeler.txt` ve iki klasör aynı kelimeleri içerir. Her satırda bir kelime vardır, dosyalar UTF-8'dir ve Türk alfabesine göre sıralıdır. Yazımlar TDK'daki gibidir, özel adlar büyük harfle başlar. â, î ve û ile başlayan kelimeler a, i ve u dosyalarındadır. Kelime anlamları yoktur.
+
+## Kullanım
+
+```python
+from pathlib import Path
+
+kelimeler = Path("tum-kelimeler.txt").read_text(encoding="utf-8").split()
+```
+
+```js
+import { readFileSync } from "node:fs"
+
+const kelimeler = readFileSync("harf-sayisina-gore/5-harfli-kelimeler.txt", "utf8").trim().split("\n")
+```
+
+Küçük harfe çevirirken Türkçe kurallarını kullanın (`I → ı`, `İ → i`). JavaScript'te `toLocaleLowerCase("tr-TR")` bunu yapar, Python'un `lower()` yöntemi yapmaz.
 
 ## Harf sayısına göre
 
@@ -85,6 +104,8 @@ Python 3 yeterlidir, ek paket gerekmez:
 python3 tdk-kelimeler.py
 ```
 
+Betik `ek-yazimlar.txt` dosyasını yenilemez.
+
 ## Kaynak
 
-Kelimeler [TDK Güncel Türkçe Sözlük](https://sozluk.gov.tr) sitesinin arama listesinden alınmıştır (29 Aralık 2026). Bu depo TDK'nın resmî bir yayını değildir.
+Kelimeler [TDK Güncel Türkçe Sözlük](https://sozluk.gov.tr) sitesinin arama listesinden alınmıştır (29 Aralık 2026). Liste, sözlüğün arama servisindeki 82.175 maddeyle karşılaştırıldı, büyük/küçük harf farkı dışında eksik kelime çıkmadı. Bu depo TDK'nın resmî bir yayını değildir.

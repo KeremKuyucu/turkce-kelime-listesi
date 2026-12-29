@@ -79,6 +79,7 @@ def main():
     for n in sorted(uzunluk):
         yaz(a.cikti / "harf-sayisina-gore" / f"{n}-harfli-kelimeler.txt", uzunluk[n])
         print(f"{n:>3} harfli: {len(uzunluk[n])}")
+    yaz(a.cikti / "tum-kelimeler.txt", set().union(*uzunluk.values()))
     for h in sorted(harf, key=anahtar):
         yaz(a.cikti / "bas-harfe-gore" / f"{h}.txt", harf[h])
         print(f"  {h}: {len(harf[h])}")
